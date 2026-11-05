@@ -2,8 +2,8 @@ cask "roachnet" do
   local_dmg = ENV.fetch("ROACHNET_CASK_LOCAL_DMG", nil)
   local_sha = ENV.fetch("ROACHNET_CASK_LOCAL_SHA", nil)
 
-  version "1.1.3"
-  sha256 local_dmg.to_s.empty? ? "f514fee7574bc77991d2461ddbeb030a6e0abe1d45b473c609753f364cbfea74" : local_sha
+  version "1.1.4"
+  sha256 local_dmg.to_s.empty? ? "3c9cbefc3d68a0eddd633b74dbcda06d56931a4a6176283d5a597de6950305fe" : local_sha
 
   url local_dmg.to_s.empty? ? "https://github.com/RoachWares/RoachNet/releases/download/v#{version}/RoachNet-Setup-macOS.dmg" : "file://#{local_dmg}",
       verified: local_dmg.to_s.empty? ? "github.com/RoachWares/RoachNet/" : nil
