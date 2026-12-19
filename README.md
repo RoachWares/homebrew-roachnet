@@ -4,7 +4,7 @@
 
 # RoachNet Brew
 
-The Homebrew tap for [RoachNet](https://roachnet.org/), the offline-first Mac app for local AI, code, maps, media and your vault. The cask installs the same release as the disk image and keeps your data across upgrades.
+This is the Homebrew tap for [RoachNet](https://roachnet.org/), the Mac app for local AI, code, maps, media and your files that works offline. The cask installs the same release as the disk image, and your data stays put when you upgrade.
 
 **roachnet 1.1.4** · Apple Silicon, macOS 14 or later · [Homebrew guide](https://roachnet.org/docs/get-started/homebrew/)
 
@@ -18,13 +18,13 @@ open ~/RoachNet/app/RoachNet.app
 
 ## What the cask does
 
-It's more than a `brew install` in a trenchcoat. The cask runs RoachNet's own installer:
+The cask doesn't copy an app into `/Applications`. It runs RoachNet's own installer, the same one the Setup app uses:
 
 1. It downloads `RoachNet-Setup-macOS.dmg` from the [RoachNet release](https://github.com/RoachWares/RoachNet/releases/latest) and checks it against the SHA-256 in the cask.
-2. It puts RoachNet Setup in `~/RoachNet/setup` and runs its headless installer: the same install the Setup app does, with the companion bridge left off.
-3. The app lands in `~/RoachNet/app` and your data in `~/RoachNet/storage`. Existing storage is kept.
+2. It puts RoachNet Setup in `~/RoachNet/setup` and runs the installer without a window, with the companion bridge turned off.
+3. The app goes in `~/RoachNet/app` and your data in `~/RoachNet/storage`. If you already have data there, it's kept.
 
-The companion bridge stays off until you turn it on in the app, which you only need to pair a phone.
+You only need the companion bridge if you want to pair a phone, and you can turn it on in the app when you do.
 
 ## Upgrade and remove
 
@@ -32,7 +32,7 @@ The companion bridge stays off until you turn it on in the app, which you only n
 brew upgrade --cask roachnet
 ```
 
-An upgrade runs the installer over the existing install and keeps `~/RoachNet/storage`.
+An upgrade runs the installer again over your current install and leaves `~/RoachNet/storage` alone.
 
 ```sh
 # removes RoachNet Setup; the app and ~/RoachNet/storage stay
@@ -40,7 +40,7 @@ brew uninstall --cask roachnet
 ```
 
 > [!WARNING]
-> `brew uninstall --zap --cask roachnet` also moves `~/RoachNet` to the Trash, your data included, along with RoachNet's settings. Copy `~/RoachNet/storage` somewhere first if you want to keep it.
+> `brew uninstall --zap --cask roachnet` also moves `~/RoachNet` to the Trash, including your data and RoachNet's settings. If you want to keep your data, copy `~/RoachNet/storage` somewhere else first.
 
 If `brew update` shows an error for `roachwares/roachnet`, run this once:
 
@@ -48,14 +48,14 @@ If `brew update` shows an error for `roachwares/roachnet`, run this once:
 brew update-reset "$(brew --repo roachwares/roachnet)"
 ```
 
-## What's in this repository
+## About this repository
 
-`Casks/roachnet.rb`, the cask, and nothing else. It changes with each RoachNet release.
+It holds one file, the cask at `Casks/roachnet.rb`, and it's updated with each RoachNet release.
 
 ## Help
 
-Email [support@roachwares.org](mailto:support@roachwares.org). For anything about security, please don't post it in public. [Documentation](https://roachnet.org/docs/).
+Email [support@roachwares.org](mailto:support@roachwares.org). If it's a security problem, please email it instead of posting it anywhere public. The full docs are at [roachnet.org/docs](https://roachnet.org/docs/).
 
 ---
 
-<sub>Made by RoachWares LLC. RoachNet · offline on purpose.</sub>
+<sub>RoachNet is made by RoachWares LLC.</sub>
